@@ -1,6 +1,6 @@
 # ⚡ PROJECT AFTERBURN
 
-> **🚀 Play Now:** **[https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/](https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/)**  
+> **[🚀 Play Now]((https://mincater.github.io/afteR_burN/))**  
 > 
 
 ---
