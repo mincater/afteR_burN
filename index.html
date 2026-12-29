@@ -180,22 +180,75 @@
   #intro-skip.show{display:block}
 
   /* Touch Controls */
-  .pad{position:fixed;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;touch-action:none;z-index:8;backdrop-filter:blur(4px)}
+  .pad{position:fixed;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.42);display:none;align-items:center;justify-content:center;font-size:24px;font-weight:700;touch-action:none;pointer-events:auto;z-index:12;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   .touch #hud.active .pad{display:flex}
-  .pad.pressed{background:rgba(255,106,43,.45);border-color:var(--accent2);transform:scale(.95)}
-  #bL{left:14px;bottom:22px}#bR{left:92px;bottom:22px}
-  #bG{right:14px;bottom:22px;background:rgba(53,224,138,.28)}#bB{right:92px;bottom:22px;background:rgba(255,51,75,.28)}
-  #bD{right:14px;bottom:102px;font-family:var(--font-display);font-size:10px}#bN{right:92px;bottom:102px;font-family:var(--font-display);font-size:10px;background:rgba(51,225,255,.25)}
-  #bX{left:14px;bottom:102px;font-family:var(--font-display);font-size:10px}
+  .pad.pressed{background:rgba(255,106,43,.52);border-color:var(--accent2);transform:scale(.94)}
+  #bL{left:calc(16px + env(safe-area-inset-left, 0px));bottom:calc(28px + env(safe-area-inset-bottom, 0px))}
+  #bR{left:calc(100px + env(safe-area-inset-left, 0px));bottom:calc(28px + env(safe-area-inset-bottom, 0px))}
+  #bG{right:calc(16px + env(safe-area-inset-right, 0px));bottom:calc(28px + env(safe-area-inset-bottom, 0px));background:rgba(53,224,138,.34);border-color:rgba(53,224,138,.7)}
+  #bB{right:calc(100px + env(safe-area-inset-right, 0px));bottom:calc(28px + env(safe-area-inset-bottom, 0px));background:rgba(255,51,75,.34);border-color:rgba(255,51,75,.7)}
+  #bD{right:calc(16px + env(safe-area-inset-right, 0px));bottom:calc(112px + env(safe-area-inset-bottom, 0px));font-family:var(--font-display);font-size:10px;letter-spacing:1px}
+  #bN{right:calc(100px + env(safe-area-inset-right, 0px));bottom:calc(112px + env(safe-area-inset-bottom, 0px));font-family:var(--font-display);font-size:10px;letter-spacing:1px;background:rgba(51,225,255,.3);border-color:rgba(51,225,255,.7)}
+  #bX{left:calc(16px + env(safe-area-inset-left, 0px));bottom:calc(112px + env(safe-area-inset-bottom, 0px));font-family:var(--font-display);font-size:10px;letter-spacing:1px}
   #rotate-hint{display:none;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#ffb347;z-index:9;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:99px;pointer-events:none}
   @media(orientation:portrait){.touch #rotate-hint{display:block}}
   @media(max-width:640px){
-    #hud-speed-wrap{bottom:180px;right:10px;min-width:140px;padding:8px 10px}
+    #hud-speed-wrap{bottom:calc(200px + env(safe-area-inset-bottom, 0px));right:10px;min-width:140px;padding:8px 10px}
     #hud-speed{font-size:32px}#hud-gear{font-size:20px}
-    #hud-drift{bottom:180px;left:10px}
+    #hud-drift{bottom:calc(200px + env(safe-area-inset-bottom, 0px));left:10px}
     #map{width:96px;height:96px}#hud-mini-btns{top:124px;right:10px}
     #hud-top{display:none}
-    #radio{bottom:195px}
+    #radio{bottom:calc(210px + env(safe-area-inset-bottom, 0px))}
+  }
+
+  /* Compact Android / Mobile Landscape Layout (keeps road open & prevents button overlap) */
+  @media(max-height:520px) and (orientation:landscape){
+    #hud-left{top:8px;left:calc(10px + env(safe-area-inset-left, 0px));min-width:0;padding:5px 10px;display:flex;align-items:baseline;gap:9px;border-radius:9px}
+    #hud-pos{font-size:20px}
+    #hud-pos span{font-size:11px}
+    #hud-lap{font-size:12px;margin-top:0;letter-spacing:.6px}
+    #hud-time{font-size:12px;margin-top:0}
+    #hud-best,#hud-sectors,#hud-top{display:none!important}
+    #mp-hud-board{display:none!important}
+
+    #hud-speed-wrap{top:8px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);min-width:0;padding:4px 11px;display:flex;align-items:center;gap:10px;border-radius:9px;text-align:left}
+    #hud-speed-row{gap:7px;align-items:center}
+    #hud-gear{font-size:15px;padding:1px 6px}
+    #hud-speed{font-size:22px;line-height:1}
+    #hud-speed-unit{font-size:8px;letter-spacing:1.2px}
+    #hud-speed-wrap .bar-wrap{margin-top:0;width:54px}
+    #hud-speed-wrap .bar-wrap:nth-child(2),#hud-speed-wrap .bar-wrap:nth-child(4){display:none}
+    #hud-speed-wrap .bar-label{font-size:8px;margin-bottom:2px}
+    #hud-speed-wrap .bar-track{height:5px}
+
+    #map-wrap{top:8px;right:calc(10px + env(safe-area-inset-right, 0px));padding:4px;border-radius:9px}
+    #map{width:64px;height:64px;border-radius:6px}
+    #hud-mini-btns{top:84px;right:calc(10px + env(safe-area-inset-right, 0px));gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:132px}
+    .mini-btn{width:28px;height:28px;font-size:11px;border-radius:7px}
+
+    #mp-cams{top:46px!important;left:calc(10px + env(safe-area-inset-left, 0px))!important;bottom:auto!important;right:auto!important;gap:5px!important}
+    #mp-cams .mp-cam-box{width:68px!important;border-radius:7px!important}
+    #mp-cams .mp-cam-label{font-size:8px;padding:1px 4px}
+    #mp-cams .mp-path-pill{font-size:6px;padding:1px 3px}
+
+    #hud-drift{top:48px;left:50%;bottom:auto;transform:translateX(-50%);min-width:0;align-items:center;gap:0}
+    #drift-live{font-size:15px}
+    #drift-total,#surface-pill{display:none}
+
+    .pad{width:62px;height:62px;font-size:20px}
+    #bL{left:calc(14px + env(safe-area-inset-left, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px))}
+    #bR{left:calc(86px + env(safe-area-inset-left, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px))}
+    #bX{width:50px;height:50px;font-size:8px;left:calc(14px + env(safe-area-inset-left, 0px));bottom:calc(90px + env(safe-area-inset-bottom, 0px))}
+    #bG{width:70px;height:70px;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px))}
+    #bB{width:60px;height:60px;right:calc(94px + env(safe-area-inset-right, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px))}
+    #bD{width:54px;height:54px;font-size:8px;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(98px + env(safe-area-inset-bottom, 0px))}
+    #bN{width:54px;height:54px;font-size:8px;right:calc(80px + env(safe-area-inset-right, 0px));bottom:calc(98px + env(safe-area-inset-bottom, 0px))}
+
+    #msg{top:26%;font-size:clamp(22px,4.5vw,38px)}
+    #toast{top:52px;font-size:11px;padding:5px 12px}
+    #radio{bottom:calc(12px + env(safe-area-inset-bottom, 0px));width:min(360px,46vw);padding:6px 10px}
+    #radio-avatar{width:38px;height:38px}
+    #radio-text{font-size:12px}
   }
 
   /* ---- Zero-Budget P2P Multiplayer UI (Redesigned) ---- */
@@ -779,8 +832,11 @@ const clamp = THREE.MathUtils.clamp;
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const fmtTime = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
-const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+let isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
 if (isTouch) document.body.classList.add('touch');
+addEventListener('touchstart', () => {
+  if (!isTouch) { isTouch = true; document.body.classList.add('touch'); }
+}, { passive: true, once: true });
 
 function hash(x, y, s = 0) {
   let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
@@ -5017,18 +5073,82 @@ class GameEngine {
       if (e.code === 'Escape') this.togglePause();
     });
     addEventListener('keyup', e => { this.keys[e.code] = false; });
-    addEventListener('blur', () => { for (const k in this.keys) this.keys[k] = false; });
+    addEventListener('blur', () => {
+      for (const k in this.keys) this.keys[k] = false;
+      document.querySelectorAll('.pad.pressed').forEach(el => el.classList.remove('pressed'));
+    });
     addEventListener('contextmenu', e => e.preventDefault());
 
+    // Multi-touch racing controls (Android/iOS: simultaneous Gas + Steer + Drift + Nitro + smooth thumb slide)
     const touchMap = [['bL','ArrowLeft'],['bR','ArrowRight'],['bG','ArrowUp'],['bB','ArrowDown'],['bD','Space'],['bN','ShiftLeft']];
-    for (const [id, code] of touchMap) {
-      const el = $(id);
-      el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('pressed'); this.keys[code] = true; });
+    const padEls = touchMap.map(([id, code]) => ({ id, code, el: $(id) }));
+    const touchKeys = new Set();
+
+    const syncTouchPads = touches => {
+      const next = new Set();
+      const padMargin = 14;
+      for (let i = 0; i < touches.length; i++) {
+        const t = touches[i];
+        const x = t.clientX, y = t.clientY;
+        for (const p of padEls) {
+          const r = p.el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (x >= r.left - padMargin && x <= r.right + padMargin && y >= r.top - padMargin && y <= r.bottom + padMargin) {
+            next.add(p.code);
+          }
+        }
+      }
+      for (const p of padEls) {
+        const on = next.has(p.code);
+        p.el.classList.toggle('pressed', on);
+        if (on) {
+          this.keys[p.code] = true;
+          touchKeys.add(p.code);
+        } else if (touchKeys.has(p.code)) {
+          this.keys[p.code] = false;
+          touchKeys.delete(p.code);
+        }
+      }
+    };
+
+    const hudEl = $('hud');
+    const onTouchEvent = e => {
+      if (!hudEl.classList.contains('active')) return;
+      // Ignore touches on non-pad interactive controls (mini buttons, etc.)
+      if (e.target && e.target.closest?.('.mini-btn')) return;
+      const touches = e.touches;
+      const hitPad = e.target && e.target.closest?.('.pad');
+      if (hitPad || touchKeys.size > 0) e.preventDefault();
+      if (e.type === 'touchstart' && hitPad) this.audio.init();
+      syncTouchPads(touches);
+    };
+    hudEl.addEventListener('touchstart', onTouchEvent, { passive: false });
+    hudEl.addEventListener('touchmove', onTouchEvent, { passive: false });
+    hudEl.addEventListener('touchend', onTouchEvent, { passive: false });
+    hudEl.addEventListener('touchcancel', onTouchEvent, { passive: false });
+
+    // Mouse / stylus pointer fallback (skips touch because touch events above handle multi-touch cleanly)
+    for (const p of padEls) {
+      p.el.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') return;
+        e.preventDefault(); this.audio.init();
+        p.el.classList.add('pressed'); this.keys[p.code] = true;
+      });
       for (const ev of ['pointerup','pointercancel','pointerleave']) {
-        el.addEventListener(ev, () => { el.classList.remove('pressed'); this.keys[code] = false; });
+        p.el.addEventListener(ev, e => {
+          if (e.pointerType === 'touch') return;
+          p.el.classList.remove('pressed'); this.keys[p.code] = false;
+        });
       }
     }
-    $('bX').addEventListener('pointerdown', e => { e.preventDefault(); this.recoverPlayer(); });
+    const resetPad = $('bX');
+    resetPad.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); resetPad.classList.add('pressed'); this.recoverPlayer(); }, { passive: false });
+    resetPad.addEventListener('touchend', () => resetPad.classList.remove('pressed'), { passive: true });
+    resetPad.addEventListener('touchcancel', () => resetPad.classList.remove('pressed'), { passive: true });
+    resetPad.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;
+      e.preventDefault(); this.recoverPlayer();
+    });
   }
 
   syncMenuMeta() {
