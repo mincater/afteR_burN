@@ -1,0 +1,9 @@
+# Private local TURN credentials (NEVER commit to a public GitHub repository)
+turn-config.local.js
+
+# Local environment / OS files
+.env
+.env.*
+*.local.js
+.DS_Store
+Thumbs.db
